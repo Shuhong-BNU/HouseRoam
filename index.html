@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,"><title>屋里见 · HouseRoam</title>
+<link rel="stylesheet" href="./main.css"></head>
+<body><header><div class="top"><a href="./" class="word"><i></i>HouseRoam <span>屋里见</span></a>
+<span class="badge">公开体验 · 合成房源</span></div>
+<nav aria-label="体验项目"><a href="#tour">室内漫游</a><a href="#light">四季采光</a><a href="#walk">步行范围</a><a href="#items">物件整理</a><a href="#detect">识别跟踪</a><a href="#share">邀请管理</a></nav></header>
+<main>
+<section id="tour">
+<div class="line"><div><small>01 / 02　·　合成空间</small><h1>栖木小宅</h1></div>
+<div class="bar"><button data-home="0" aria-pressed="true">栖木小宅</button><button data-home="1" aria-pressed="false">晴川南舍</button></div></div>
+<div id="stage"><p id="loading">正在准备漫游…</p><div class="bar" id="variants"><button data-view="b" aria-pressed="true">B 轻量</button><button data-view="a" aria-pressed="false">A 精细</button></div>
+<div id="dpad" aria-label="移动"><button data-move="left" aria-label="向左">←</button><span><button data-move="up" aria-label="前进">↑</button><button data-move="down" aria-label="后退">↓</button></span><button data-move="right" aria-label="向右">→</button></div>
+<button id="startOver">镜头复位</button></div>
+<div class="line controls"><div class="bar"><button id="pull">拉出书桌椅</button><button id="restore">椅子复位</button><button id="lighting">切到夜间</button></div><output id="position" aria-live="polite"></output></div>
+<p class="tip">拖动画面转头，用方向键或画面左下角移动。切换 A / B 保留镜头和椅子位置。两种画质均为虚构场景，夜景只演示灯光效果。</p>
+</section>
+<section id="area" hidden></section>
+<section id="items" hidden></section>
+<section id="detect" hidden>
+<h1>找出画面里的物件</h1>
+<p>用本机照片或短视频识别椅子、瓶子等常见物件。按相邻画面中同类候选框的重叠程度跟踪，遮挡、移动过快或反光会导致误判。请逐帧核对。</p>
+<div class="panel">
+<label>选择本机照片或视频<input id="upload" type="file" accept="image/png,image/jpeg,image/webp,video/*"></label>
+<div class="bar"><button id="scan" disabled>开始识别</button><button id="clear">清空</button></div>
+<p>首次识别按需下载约 15 MB 模型及运行库。最多分析开头 3 秒的 12 帧，媒体留在当前设备，不上传。请只选有权处理的素材。</p>
+<output id="progress" role="status"></output>
+<div id="results" hidden><canvas id="frames"></canvas><label>浏览取样帧 <input type="range" min="0" max="0" value="0" id="frame"></label><p id="caption"></p><button id="review">在物件页复核</button> <button id="report">下载候选框 JSON</button></div>
+</div></section>
+<section id="share" hidden>
+<h1>分享与授权</h1><p>本页演练独立授权、延期与撤销。只在当前浏览器保存，无法跨设备发卡或限制公开文件。真实权限需由分享服务逐次校验。</p>
+<div class="panel"><div class="bar"><label><input type="checkbox" id="first" checked> 栖木小宅</label><label><input type="checkbox" id="second"> 晴川南舍</label><button id="create">新建模拟邀请</button></div><output id="notice" role="status"></output></div>
+<div id="cards"></div>
+<dialog id="guest"><form method="dialog"><button>关闭</button></form><h2>模拟访客视角</h2><div id="access"></div></dialog>
+</section>
+<noscript>请允许 JavaScript 运行以体验交互功能。</noscript></main>
+<footer>屋里见　·　1.2.3 · 公开体验版　<span>模拟结果不代表实际住宅状况</span>　<a href="./NOTICE.txt">开源许可</a></footer>
+<script type="module" src="./main.js"></script></body></html>
