@@ -1,5 +1,5 @@
-HouseRoam / 屋里见 · Synthetic public demo
-Three.js r187 (bundled, tree shaken) · MIT
+HouseRoam / 屋里见 · Real home tour
+Three.js · MIT
 The MIT License
 
 Copyright © 2010-2026 three.js authors

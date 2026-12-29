@@ -1,0 +1,11 @@
+#rtGuide[hidden]{display:none!important}
+#rtGuide{position:fixed;top:calc(env(safe-area-inset-top,0px) + 84px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(92vw,510px);display:flex;align-items:center;gap:12px;padding:12px 15px;background:#102824ed;color:#fff;border:1px solid #ffffff30;border-radius:17px;z-index:25;font:14px/1.5 system-ui,sans-serif;box-sizing:border-box;pointer-events:none;text-align:left}
+#rtGuide small{color:#86e7cd;font-size:11px;letter-spacing:1px;margin-right:9px}
+#rtGuide span{display:block;color:#effff9;font-size:13px}
+#rtGuide>div+div{display:flex;align-items:center;gap:3px}
+#rtGuide button,#rtReplay{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;border:none;color:white;background:#ffffff14;padding:0 10px;font:13px system-ui,sans-serif;min-height:40px;white-space:nowrap;border-radius:13px}
+#rtGuide button.next,#rtReplay{color:#113c31;background:#a5eddb}
+#rtReplay{margin:12px 0 2px}#rtGuide button:focus-visible,#rtReplay:focus-visible{outline:3px solid #f2c66b}
+@media(max-width:520px){#rtGuide{gap:7px;top:calc(env(safe-area-inset-top,0px) + 72px);padding:9px 11px}#rtGuide button{padding:0 7px}#rtGuide small{display:block}#rtGuide span{font-size:12px}}
+@media(max-height:470px){#rtGuide{top:66px;max-width:60vw;padding:6px 10px}}
+@media(max-height:470px){#rtGuide{left:auto;right:12px;transform:none;max-width:53vw}#rtGuide span{font-size:11px}}

@@ -1,0 +1,17 @@
+#hrOpen{padding:0 9px;font:bold 13px system-ui;color:#bcf3de;flex-shrink:0}
+#hrMenu{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(410px,94vw);height:fit-content;max-height:90dvh;overflow:auto;background:#f8f6ef;color:#123f39;border:none;border-radius:23px;padding:23px;user-select:text;font:15px/1.6 system-ui;box-shadow:0 18px 70px #0003;text-align:left;color-scheme:light}
+#hrMenu::backdrop{background:#111a18a6;backdrop-filter:blur(5px)}
+#hrMenu button,#hrMenu a{font:inherit;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#e0eae2;color:#123f39;padding:8px 12px;min-height:42px;height:auto;text-decoration:none;border:0;border-radius:12px;white-space:normal}
+#hrMenu button:hover,#hrMenu a:hover{background:#caddd3}
+#hrMenu .primary{background:#123f39;color:white}#hrMenu :focus-visible{outline:3px solid #be7523}
+#hrMenu .r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+#hrMenu .r>*{flex:1}#hrMenu .r b{font-size:18px;letter-spacing:-.5px}
+#hrMenu .r #hrClose{flex:0 0 42px;border-radius:50%;font-size:23px}
+#hrMenu details{border-top:1px solid #123f3926;margin-top:12px;padding-top:12px}
+#hrMenu summary{cursor:pointer;font-weight:600;padding:6px 0}
+#hrMenu small{color:#49655b;display:block;margin:10px 0}
+#hrMenu textarea,#hrMenu select{width:100%;border:1px solid #123f3940;border-radius:10px;padding:10px;font:16px system-ui;background:white;color:inherit;margin:6px 0;user-select:text}
+#hrMenu #hrExit{background:none;color:#526862;padding-left:0;font-size:13px}
+@media(max-width:440px){#hrOpen{font-size:12px;padding:0 6px}.tools #movie span{display:none}#tools #hrOpen{padding:0 4px}}
+@media(max-width:360px){.location .logo,.location .line,#tools .divider{display:none}#tools #hrOpen{font-size:11px}#where{margin-left:0}}
+#hrStatus{position:fixed;top:22%;left:50%;transform:translateX(-50%);width:max-content;max-width:85vw;border-radius:14px;color:white;background:#183831ee;z-index:26;padding:10px 15px;pointer-events:none;font:14px/1.5 system-ui}#hrStatus[hidden]{display:none}

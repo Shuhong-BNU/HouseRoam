@@ -1,0 +1,11 @@
+{
+  "homes": [
+    {
+      "id": "tour1",
+      "name": "第一套 · 实拍重建",
+      "b": "./b/",
+      "video": "/roomtwin-tour2/walk.mp4"
+    }
+  ],
+  "invites": []
+}
