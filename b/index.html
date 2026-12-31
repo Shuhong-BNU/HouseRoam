@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>HouseRoam · 室内漫游</title>
 <link rel="icon" href="data:,">
-<link rel="modulepreload" href="./tour.min.js?v=69046bffe553">
+<link rel="modulepreload" href="./tour.min.js?v=e35a1c1c29df">
 <style>*{box-sizing:border-box}
 :root{--space:max(22px,env(safe-area-inset-top));--pad:max(24px,env(safe-area-inset-left),env(safe-area-inset-right));--foot:max(24px,env(safe-area-inset-bottom));--aqua:#a5eddb;--panel:#181d1bd6;color-scheme:dark}
 html,body{width:100%;height:100%;margin:0;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,system-ui,"PingFang SC",sans-serif;color:#fff;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;background:#e6e3d9}
@@ -215,7 +215,7 @@ body.paired #closeFilm{border-radius:50%;width:29px;height:29px}
 }
 </style>
 </head>
-<body data-mode="walk">
+<body data-hr-player="b" data-mode="walk">
 <canvas id="view" tabindex="0" aria-label="室内漫游"></canvas>
 <canvas id="diagram"></canvas>
 <div id="hud">
@@ -275,18 +275,19 @@ body.paired #closeFilm{border-radius:50%;width:29px;height:29px}
  <div class="caption"><span id="status" role="status">正在载入漫游</span><span id="percent">0%</span></div>
  <button id="retry" hidden>重新加载</button>
 </div></div>
-<script>window.startup=(()=>{
+<script>window.hrSaver=new URLSearchParams(location.search).has('lite')||!!window.parent.hrLite
+ window.startup=(()=>{
  const get=id=>document.getElementById(id)
  const panel=get('loading'),meter=panel.querySelector('.meter'),bar=meter.firstElementChild
  const status=get('status'),pct=get('percent'),retry=get('retry')
- const url=panel.dataset.daylight,materials=panel.dataset.materials
- const expected=Number(panel.dataset.size||0)+Number(panel.dataset.materialBytes||0)
+ const url=panel.dataset.daylight,materials=window.hrSaver?'':panel.dataset.materials
+ const expected=Number(panel.dataset.size||0)+Number(materials?panel.dataset.materialBytes:0)
  let received=0
  let bytes=0,stage=0,done=false,failed=false
  const paint=(n,text)=>{
    if(status.textContent!==text)status.textContent=text
    if(pct.textContent===n+'%')return
-   pct.textContent=n+'%'
+   pct.textContent=n+'% · '+(received/1e6).toFixed(1)+' / '+(expected/1e6).toFixed(1)+' MB'
    meter.setAttribute('aria-valuenow',n)
    bar.style.transform='scaleX('+(n/100)+')'
  }
@@ -330,6 +331,6 @@ body.paired #closeFilm{border-radius:50%;width:29px;height:29px}
  }}
 })()
 </script>
-<script type="module" src="./tour.min.js?v=69046bffe553"></script>
-<link rel="stylesheet" href="./viewer.css"><script type="module" src="./viewer.js"></script><link rel="stylesheet" href="./guide.css"><script type="module" src="./guide.js"></script></body>
+<script type="module" src="./tour.min.js?v=e35a1c1c29df"></script>
+<link rel="stylesheet" href="./viewer.css?v=e797e5e0c77a"><script type="module" src="./viewer.js?v=013523f13a06"></script><link rel="stylesheet" href="./guide.css"><script type="module" src="./guide.js"></script></body>
 </html>

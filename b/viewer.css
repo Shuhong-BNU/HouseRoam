@@ -15,3 +15,44 @@
 @media(max-width:440px){#hrOpen{font-size:12px;padding:0 6px}.tools #movie span{display:none}#tools #hrOpen{padding:0 4px}}
 @media(max-width:360px){.location .logo,.location .line,#tools .divider{display:none}#tools #hrOpen{font-size:11px}#where{margin-left:0}}
 #hrStatus{position:fixed;top:22%;left:50%;transform:translateX(-50%);width:max-content;max-width:85vw;border-radius:14px;color:white;background:#183831ee;z-index:26;padding:10px 15px;pointer-events:none;font:14px/1.5 system-ui}#hrStatus[hidden]{display:none}
+
+body{--aqua:#a4f4db}
+#loading{background:linear-gradient(145deg,#e3eeea,#fbf3df 65%,#efcca0)}
+#loading .startup{width:min(300px,80vw)}
+#loading .caption{font-size:12px}
+#percent{white-space:nowrap}
+.location .logo,.location .name,.location .line{display:none}
+.glass,.tools,.location{background-color:rgba(17,37,35,.84)}
+#hrOpen{font-size:12px}
+@media(max-width:540px){#lang{display:none}.dock #tip{font-size:11px}}
+#hrSpot{position:absolute;z-index:3;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;min-height:37px;border-radius:26px;background:#16372de6;color:#fff8e4;font-size:13px;box-shadow:0 3px 20px #0003;padding:8px 13px;white-space:nowrap;cursor:pointer;transition:background .14s}
+#hrSpot:before{content:"";width:8px;height:8px;box-shadow:0 0 0 4px #ffcc7759;border-radius:50%;background:#ffc484}
+#hrSpot:hover{background:#0b312d}
+#hrSpot[hidden]{display:none}
+#hud #lang,body[data-walkthrough] #rtGuide,body[data-sheet="true"] #rtGuide{display:none!important}
+@media(pointer:coarse) and (max-width:540px){
+ body:not(.editing):not(.quiet) #stick{bottom:calc(var(--foot) + 64px)}
+ body:not(.editing) .dock #tip{display:none}
+}
+@media(pointer:coarse) and (max-height:420px){
+ body:not(.editing) .dock #tip{display:none}
+}
+body[data-sheet="true"][data-mode="walk"]:not(.editing) .dock{display:none}
+@media(pointer:coarse) and (max-width:540px){
+ body[data-sheet="true"][data-mode="walk"]:not(.editing) #stick{bottom:calc(var(--foot) + 3px);width:78px;height:78px}
+}
+/* B owns touch movement. Reserve space for the host clock without a new camera. */
+body[data-sun] #rtGuide,body[data-sun] #tip,body[data-sun] .dock,body[data-sun] #map,body[data-sun] #quiet,body[data-sun] #zoom,body[data-sun] #movie{display:none!important}
+body[data-sun] #stick{width:88px!important;height:88px!important;bottom:calc(var(--sunPad,0px) + 32px)!important}
+body[data-sun] #notice{top:43%}
+body[data-sun] header{z-index:3}
+@media(max-width:365px){body[data-sun] #stick{width:68px!important;height:68px!important}}
+@media(max-height:525px){body[data-sun] #stick{width:78px!important;height:78px!important;bottom:12px!important}}
+
+body[data-passage] #rtGuide,body[data-passage] #tip,body[data-passage] .dock,body[data-passage] #map,body[data-passage] #quiet,body[data-passage] #zoom,body[data-passage] #movie,body[data-passage] #hrOpen,body[data-passage] #places,body[data-passage] #pickRoom{display:none!important}
+body[data-locked]{pointer-events:none}
+body[data-passage] #stick{width:93px!important;height:93px!important;bottom:26px!important}
+@media(max-width:750px){
+ body[data-passage] #stick{width:80px!important;height:80px!important;bottom:164px!important}
+}
+@media(max-height:520px){body[data-passage] #stick{bottom:18px!important}}

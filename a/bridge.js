@@ -1,11 +1,40 @@
 import {trusted,convert} from './scene.js'
 const $=id=>document.getElementById(id)
-const scope={houseId:'tour1',revision:'1',objectId:'deskChair',source:'derived',accessScope:'owner'}
+const scope={houseId:'tour1',revision:'13',objectId:'deskChair',source:'derived',accessScope:'owner'}
 const key='hr.state.'+scope.houseId+'.'+scope.revision
 const B=!!$('about'), variant=B?'b':'a'
 const api=()=>B?window.hrB:window.hrA
 const pose=()=>B?{x:tour.pos.x,z:-tour.pos.d,yaw:tour.pos.yaw,pitch:tour.pos.pitch}:hrA.pose()
 let fit=null
+// Report the horizontal screen-up or view direction in the common B frame.
+window.hrBearing=()=>{
+ if(!api())return
+ if(B){
+   const {mode,pos,atlas}=tour
+   return {mode,yaw:mode==='doll'?-atlas.controls.angle:mode==='plan'?0:pos.yaw}
+ }
+ if(!fit)return
+ const {mode,yaw}=api().orientation()
+ return {mode,yaw:yaw-fit.angle}
+}
+window.hrTurn=(yaw,pitch=0)=>{
+ if(!api()||![yaw,pitch].every(Number.isFinite)||(!B&&!fit))return false
+ if(B)return api().aim(yaw,pitch)
+ const p=pose()
+ p.yaw=yaw+fit.angle;p.pitch=Math.max(-1.46,Math.min(1.46,pitch))
+ return api().camera(p)
+}
+window.hrHandoff=(other,from)=>{
+ if(!fit||!api()||!other||from===variant)return false
+ const dest=convert(fit,from,other.pose())
+ const [x,z,turn=0]=other.chair(),[a,b]=api().chair()
+ const v=convert(fit,from,{x,z},true)
+ const local=B?api():other
+ const keep=local.chair()[2]||local.objects().some(o=>o.id==='deskChair'&&o.hidden)
+ const moved=!turn&&!keep&&Math.hypot(a-v.x,b-v.z)>.007
+ const shift=!moved||api().move(v.x,v.z)
+ return {camera:api().camera(dest),shift,kept:!!keep}
+}
 function show(msg){
  const box=$('hrStatus')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'hrStatus',role:'status'}))
  box.hidden=false;box.textContent=msg
@@ -13,6 +42,11 @@ function show(msg){
 }
 const tr=(cn,en)=>document.documentElement.lang.startsWith('en')?en:cn
 function switchView(){
+ if(parent!==window&&parent.hrSeamless){
+   $('hrMenu')?.close()
+   parent.postMessage({kind:'hrSwitch',next:B?'a':'b'},location.origin)
+   return
+ }
  const next=B?'a':'b'
  if(fit&&api()){
   const [x,z,turn=0]=api().chair()
@@ -32,7 +66,8 @@ function resume(){
   if(!api().camera(p))return fallback()
   if(state.turn)return show(tr('镜头已切换。椅子旋转仅在漫游中保留。','Chair rotation stays in Tour only.'))
   const moved=Math.hypot(v.x,v.z)>.002, [dx,dz,turn]=api().chair()
-  if((moved||Math.hypot(dx,dz)>.002||turn)&&!api().move(v.x,v.z))return show(tr('已对齐镜头，椅子目标位置受阻，保留此端布置。','Camera aligned. Chair move blocked.'))
+  if(B&&(turn||api().objects().some(o=>o.id==='deskChair'&&o.hidden)))return show(tr('镜头已对齐。保留漫游中的旋转与隐藏状态。','View matched. Tour retains rotation and visibility.'))
+  if((!B||Math.hypot(dx-v.x,dz-v.z)>.007)&&(moved||Math.hypot(dx,dz)>.002||turn)&&!api().move(v.x,v.z))return show(tr('已对齐镜头，椅子目标位置受阻，保留此端布置。','Camera aligned. Chair move blocked.'))
   if(B&&tour.editor.enabled&&!tour.editor.count)$('edit').click()
   if(state.edited>Number(moved))show(tr('已同步镜头和书桌椅。其他家具仅保留在各自视图。','Other furniture stays in each view.'))
   else show(moved?tr('已带入书桌椅 · 模拟布置','Desk chair synced · simulated layout'):tr('已切换到相近视角','Matched viewpoint'))

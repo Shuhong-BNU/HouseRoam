@@ -15,3 +15,6 @@
 @media(max-width:440px){#hrOpen{font-size:12px;padding:0 6px}.tools #movie span{display:none}#tools #hrOpen{padding:0 4px}}
 @media(max-width:360px){.location .logo,.location .line,#tools .divider{display:none}#tools #hrOpen{font-size:11px}#where{margin-left:0}}
 #hrStatus{position:fixed;top:22%;left:50%;transform:translateX(-50%);width:max-content;max-width:85vw;border-radius:14px;color:white;background:#183831ee;z-index:26;padding:10px 15px;pointer-events:none;font:14px/1.5 system-ui}#hrStatus[hidden]{display:none}
+
+body[data-embedded] #upgrade,body[data-embedded] #lang{display:none!important}
+body[data-embedded][data-rt-hd] #toast{bottom:42%!important;pointer-events:none}

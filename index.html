@@ -1,35 +1,36 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="data:,"><title>屋里见 · 实拍漫游</title>
-<link rel="stylesheet" href="./main.css"></head><body>
-<header><div class="top"><a class="word" href="./"><i></i>HouseRoam <span>屋里见</span></a>
-<select id="homes" aria-label="切换房源"></select></div>
-<nav aria-label="看房工具"><a href="#tour">实拍漫游</a><a href="#light">四季采光</a><a href="#walk">步行范围</a><a href="#items">物件整理</a><a href="#detect">识别跟踪</a><a href="#share">邀请信息</a></nav></header>
-<main>
-<section id="tour"><div class="line"><div class="bar"><button id="b">B 漫游</button><button id="a">A 高清实景</button></div>
-<div class="bar"><button id="desk">拉出书桌椅</button><button id="reset">复位</button></div></div>
-<output id="status" role="status"></output></section>
-<section id="items" hidden><h1>整理这套房子</h1>
-<p>直接操作 B 漫游中的可移动模型。隐藏只影响当前模拟布置，碰撞边界不变。部分倒影、纹理、固定柜体和小件会保留，空房效果仅供参考。</p>
-<div class="bar"><select id="object" aria-label="选择可移动物件"></select><button id="toggle">隐藏</button><button id="tidy">收起杂物</button><button id="empty">空房模拟</button><button id="undo">撤销</button><button id="show">全部恢复</button></div><output id="count"></output></section>
-<div id="viewport"><iframe id="room" title="第一套房源 · 实景重建" allow="fullscreen" allowfullscreen></iframe></div>
-<p id="hint">实拍重建，房间尺度与家具位置近似。拖动转头、摇杆移动。A 视图内点「加载实景」逐层查看高清，实景保留拍摄原貌。切换保留相近镜头和书桌椅平移。</p>
-<section id="light" hidden><h1>次卧窗前</h1>
-<p class="note">窗户朝道路一侧，手标约 297°，仅作西偏北方向估计，未经真北校准。纬度、层高、窗高、邻楼高度和间距为可调假设。下图是条件试算，不能作为这套住宅的实际日照时长。</p>
-<div id="solar"></div></section>
-<section id="walk" hidden></section>
-<section id="detect" hidden><h1>识别实拍物件</h1>
-<p>从这套房的公开走拍中选一段，或在设备上选择自己的媒体。只在浏览器内分析，模型首次加载约 15 MB。不会上传所选文件。</p>
-<div class="panel"><label><input id="movie" type="checkbox" checked> 本房源实拍对照视频</label> <label>从第 <input id="second" type="number" min="0" value="0" step=".25"> 秒开始</label>
-<label>换用本机照片或视频<input id="upload" type="file" accept="image/png,image/jpeg,image/webp,video/*"></label>
-<div class="bar"><button id="scan">开始识别</button><button id="clear">清空</button></div>
-<p>分析最多 3 秒、12 帧。编号按相邻帧同类候选框的重叠程度推断，遮挡或快速移动可能断轨。人工复核后可回到整理页手动选择对应模型。</p>
-<output id="progress" role="status"></output>
-<div id="results" hidden><canvas id="frames"></canvas><label>逐帧查看 <input type="range" min="0" max="0" value="0" id="frame"></label><p id="caption"></p>
-<button id="review">复核轨迹</button> <button id="report">下载候选框 JSON</button><div id="reviewBox"></div></div></div></section>
-<section id="share" hidden><h1>邀请信息</h1><div class="panel"><p id="invitation"></p><p>房源展示页已公开，任何人都可以直接访问。独立邀请可单独到期、延期和撤销，变更在站点更新后生效。邀请状态只适用于该入口，无法阻止他人从公开首页看房。</p></div></section>
-<section id="blocked" hidden><h1>邀请不可用</h1><p>请联系发出邀请的人确认当前有效期和房源范围。</p></section></main>
-<footer>屋里见　·　第一套实拍重建　<a href="./NOTICE.txt">开源许可</a></footer>
-<script type="module" src="./main.js"></script></body></html>
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#153c37"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<link rel="icon" href="data:,"><title>HouseRoam · 屋里见</title><link rel="stylesheet" href="./main.css?v=005d6a248ec0">
+</head><body>
+<header id="brand">
+ <button id="word" aria-label="屋里见 HouseRoam"><svg viewBox="0 0 36 36"><path d="M5 30V15Q5 3 18 3T31 15V30Z" fill="#edb66f"/><path d="M7 25 22 14V30H7ZM22 24 30 20V30H22" fill="#1d4c42"/><circle cx="13" cy="14" r="4" fill="#fff6df"/></svg><strong>HouseRoam</strong><span>屋里见</span></button>
+ <span id="edition"></span>
+ <select id="homes" hidden aria-label="房源 / Homes"></select>
+ <div class="spacer"></div><button id="restore" hidden></button>
+ <div class="seg" id="quality"><button id="lite"></button><button id="b"></button><button id="a"></button></div>
+ <button id="language">EN</button>
+</header>
+<main id="app" hidden>
+ <div id="workspace">
+  <div id="stage">
+   <div id="backdrop" role="status"><span class="spinner"></span><span id="boot"></span><button id="retryTour" hidden></button></div>
+   <iframe id="room" title="实拍三维漫游 · Home tour" allow="fullscreen" allowfullscreen></iframe>
+   <div id="chip" hidden></div>
+   <div id="stroll" hidden></div>
+  </div>
+  <aside id="panel" hidden>
+   <div id="head"><h1></h1><button id="closePanel" aria-label="收起 / Close">×</button></div>
+   <div id="tools"></div>
+  </aside>
+ </div>
+ <section id="outside" hidden><div id="outsideMain"></div></section>
+ <nav id="nav" aria-label="漫游工具 / Explore"></nav>
+</main>
+<section id="blocked" hidden><h1>邀请不可用 · Invitation unavailable</h1><p>请联系发出邀请的人确认有效期及房源范围。</p></section>
+<output id="status" role="status" hidden></output>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="topline"><h2 id="modalTitle"></h2><button id="dismiss" aria-label="关闭 / Close">×</button></div><div id="dialogBody"></div></dialog>
+<script src="./main.js?v=62d724985762" type="module"></script>
+</body></html>

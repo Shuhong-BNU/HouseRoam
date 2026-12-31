@@ -1,4 +1,4 @@
-import {controls} from './bridge.js'
+import {controls} from './bridge.js?v=ad3046ecc250'
 import {brand} from './brand.js'
 const $=id=>document.getElementById(id)
 const B=!!$('about'), help=$(B?'info':'guide'), open=document.createElement('button')
