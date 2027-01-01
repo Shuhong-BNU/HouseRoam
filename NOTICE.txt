@@ -246,9 +246,9 @@ Geofabrik extract 2026-12-28. Cropped and simplified. Coordinates converted to l
 The derived OSM database is available under ODbL 1.0
 https://opendatacommons.org/licenses/odbl/1-0/
 Machine-readable reference files in this release
-visit-18-4/media/atlas.json (roads, stops, surface types, landmarks and coastline)
-visit-18-4/media/hills.json (roads and coastline)
-visit-18-4/courtyard.json (streets and pedestrian graph)
+visit-18-5/media/atlas.json (roads, stops, surface types, landmarks and coastline)
+visit-18-5/media/hills.json (roads and coastline)
+visit-18-5/courtyard.json (streets and pedestrian graph)
 Open footprints and height context, clipped and resampled to a local reference
 East Asian Buildings · Qian Shi et al. (2023) · https://doi.org/10.5281/zenodo.8174931
 CNBH-10 m · Wanben Wu et al. · https://doi.org/10.5281/zenodo.7827315
