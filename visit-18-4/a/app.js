@@ -5091,7 +5091,7 @@ function hdJobs(bytes, versions, gzip) {
   return jobs.sort((a,b)=>a.level-b.level)
 }
 
-async function readJob(job, signal, progress, timing, {request = fetch, idle = 12000, backoff = 320} = {}) {
+async function readJob(job, signal, progress, timing, {request = fetch, idle = 45000, backoff = 320} = {}) {
   // A chair handoff can suspend us after the last chunk but before
   // the stream's done signal. Reconfirm the final byte instead of asking
   // for a range starting past EOF, or trusting an unfinished response.

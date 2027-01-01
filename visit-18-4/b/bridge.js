@@ -1,6 +1,6 @@
 import {trusted,convert} from './scene.js'
 const $=id=>document.getElementById(id)
-const context=window.parent.hrScope||{"id":"tour1","revision":"18-3","edition":"public"}
+const context=window.parent.hrScope||{"id":"tour1","revision":"18-4","edition":"public"}
 const scope={houseId:context.id,revision:context.revision,objectId:'deskChair',source:'derived',accessScope:context.edition}
 const key=window.parent.hrKeys?.session||['hr.solo',context.edition,context.id,context.revision,'state'].join('.')
 const B=!!$('about'), variant=B?'b':'a'

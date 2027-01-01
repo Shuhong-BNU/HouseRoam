@@ -1,4 +1,4 @@
-import{a as B,u as he,v as V,w as me}from"./chunk-ENNOSQWM.js";import"./chunk-E4P75IXK.js";var T={half:.638,span:3.301,ceiling:2.474,lintel:2.232,railX:.738,cap:1.206,mid:1.063,sill:.143,margin:.122,eye:1.394,end:4.958},Z=Math.PI;function be(r,y=!1){let x=y?new r.MeshPhongMaterial({specular:2368541,shininess:24}):new r.MeshLambertMaterial;return x.onBeforeCompile=v=>{v.vertexShader=`varying vec3 corridorP;
+import{a as B,u as he,v as V,w as me}from"./chunk-ENNOSQWM.js";import"./chunk-2HG7WTIQ.js";var T={half:.638,span:3.301,ceiling:2.474,lintel:2.232,railX:.738,cap:1.206,mid:1.063,sill:.143,margin:.122,eye:1.394,end:4.958},Z=Math.PI;function be(r,y=!1){let x=y?new r.MeshPhongMaterial({specular:2368541,shininess:24}):new r.MeshLambertMaterial;return x.onBeforeCompile=v=>{v.vertexShader=`varying vec3 corridorP;
 `+v.vertexShader.replace("#include <project_vertex>",`
       #include <project_vertex>
       vec4 localHall = vec4(transformed,1.);
