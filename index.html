@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN"><head>
+<html lang="zh-CN" data-version="1.8.0" data-revision="18-3"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#153c37"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
-<link rel="icon" href="data:,"><title>HouseRoam · 屋里见</title><link rel="stylesheet" href="./main.css?v=005d6a248ec0">
+<link rel="icon" href="data:,"><title>HouseRoam · 屋里见</title><link rel="stylesheet" href="./visit-18-3/main.css?v=551f4b9944a3">
 </head><body>
 <header id="brand">
  <button id="word" aria-label="屋里见 HouseRoam"><svg viewBox="0 0 36 36"><path d="M5 30V15Q5 3 18 3T31 15V30Z" fill="#edb66f"/><path d="M7 25 22 14V30H7ZM22 24 30 20V30H22" fill="#1d4c42"/><circle cx="13" cy="14" r="4" fill="#fff6df"/></svg><strong>HouseRoam</strong><span>屋里见</span></button>
@@ -20,9 +20,14 @@
    <iframe id="room" title="实拍三维漫游 · Home tour" allow="fullscreen" allowfullscreen></iframe>
    <div id="chip" hidden></div>
    <div id="stroll" hidden></div>
+   <div id="actionsHere" hidden>
+     <button id="eyeHere" hidden></button>
+     <button id="nextHere"></button>
+     <div><button id="saveHere"></button><button id="savedHere" hidden></button></div>
+   </div>
   </div>
   <aside id="panel" hidden>
-   <div id="head"><h1></h1><button id="closePanel" aria-label="收起 / Close">×</button></div>
+   <div id="head"><h1></h1><button id="scrollPanel" aria-controls="tools" hidden></button><button id="closePanel" aria-label="收起 / Close">×</button></div>
    <div id="tools"></div>
   </aside>
  </div>
@@ -32,5 +37,5 @@
 <section id="blocked" hidden><h1>邀请不可用 · Invitation unavailable</h1><p>请联系发出邀请的人确认有效期及房源范围。</p></section>
 <output id="status" role="status" hidden></output>
 <dialog id="modal" aria-labelledby="modalTitle"><div class="topline"><h2 id="modalTitle"></h2><button id="dismiss" aria-label="关闭 / Close">×</button></div><div id="dialogBody"></div></dialog>
-<script src="./main.js?v=62d724985762" type="module"></script>
+<script src="./visit-18-3/main.js?v=b644293f20aa" type="module"></script>
 </body></html>

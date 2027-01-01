@@ -238,3 +238,22 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+HouseRoam · 屋里见
+Geographic references and estimated 3D context
+© OpenStreetMap contributors · https://www.openstreetmap.org/copyright
+Geofabrik extract 2026-12-28. Cropped and simplified. Coordinates converted to local metres.
+The derived OSM database is available under ODbL 1.0
+https://opendatacommons.org/licenses/odbl/1-0/
+Machine-readable reference files in this release
+visit-18-3/media/atlas.json (roads, stops, surface types, landmarks and coastline)
+visit-18-3/media/hills.json (roads and coastline)
+visit-18-3/courtyard.json (streets and pedestrian graph)
+Open footprints and height context, clipped and resampled to a local reference
+East Asian Buildings · Qian Shi et al. (2023) · https://doi.org/10.5281/zenodo.8174931
+CNBH-10 m · Wanben Wu et al. · https://doi.org/10.5281/zenodo.7827315
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+These data licences cover the corresponding geographic contributions only.
+Two prints on a simulated wall use coastal photographs from the same collection.
+The photographs, videos and home scene remain the property of their respective rights holders.
+The walkthrough, path estimates, light and visibility studies are illustrative.

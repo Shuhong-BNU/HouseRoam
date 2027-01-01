@@ -1,0 +1,62 @@
+#hrOpen{padding:0 9px;font:bold 13px system-ui;color:#bcf3de;flex-shrink:0}
+#hrMenu{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(410px,94vw);height:fit-content;max-height:90dvh;overflow:auto;background:#f8f6ef;color:#123f39;border:none;border-radius:23px;padding:23px;user-select:text;font:15px/1.6 system-ui;box-shadow:0 18px 70px #0003;text-align:left;color-scheme:light}
+#hrMenu::backdrop{background:#111a18a6;backdrop-filter:blur(5px)}
+#hrMenu button,#hrMenu a{font:inherit;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#e0eae2;color:#123f39;padding:8px 12px;min-height:42px;height:auto;text-decoration:none;border:0;border-radius:12px;white-space:normal}
+#hrMenu button:hover,#hrMenu a:hover{background:#caddd3}
+#hrMenu .primary{background:#123f39;color:white}#hrMenu :focus-visible{outline:3px solid #be7523}
+#hrMenu .r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+#hrMenu .r>*{flex:1}#hrMenu .r b{font-size:18px;letter-spacing:-.5px}
+#hrMenu .r #hrClose{flex:0 0 42px;border-radius:50%;font-size:23px}
+#hrMenu details{border-top:1px solid #123f3926;margin-top:12px;padding-top:12px}
+#hrMenu summary{cursor:pointer;font-weight:600;padding:6px 0}
+#hrMenu small{color:#49655b;display:block;margin:10px 0}
+#hrMenu textarea,#hrMenu select{width:100%;border:1px solid #123f3940;border-radius:10px;padding:10px;font:16px system-ui;background:white;color:inherit;margin:6px 0;user-select:text}
+#hrMenu #hrExit{background:none;color:#526862;padding-left:0;font-size:13px}
+@media(max-width:440px){#hrOpen{font-size:12px;padding:0 6px}.tools #movie span{display:none}#tools #hrOpen{padding:0 4px}}
+@media(max-width:360px){.location .logo,.location .line,#tools .divider{display:none}#tools #hrOpen{font-size:11px}#where{margin-left:0}}
+#hrStatus{position:fixed;top:22%;left:50%;transform:translateX(-50%);width:max-content;max-width:85vw;border-radius:14px;color:white;background:#183831ee;z-index:26;padding:10px 15px;pointer-events:none;font:14px/1.5 system-ui}#hrStatus[hidden]{display:none}
+/* Keep the four view controls inside the embedded canvas, including 320px EN. */
+@media (max-width:530px){
+ body[data-embedded] #dock{max-width:calc(100% - 14px)!important;width:min(372px,100% - 14px)!important;padding:3px!important;gap:0;box-sizing:border-box;display:flex}
+ body[data-embedded] #dock button{flex:1 1 0;min-width:0!important;max-width:25%;padding:0 1px!important;font-size:clamp(10px,2.95vw,12px)!important;height:46px!important;gap:3px;flex-direction:column}
+ body[data-embedded] #dock .divider{display:none}
+ body[data-embedded] #stick{width:79px;height:79px;bottom:calc(var(--bottom) + 65px)!important}
+}
+@media(max-height:390px){body[data-embedded] #dock button{padding-inline:7px!important;height:36px}body[data-embedded] #stick{width:62px;height:62px;bottom:calc(var(--bottom) + 58px)!important}}
+body[data-embedded][data-rt-hd] #hint{display:none!important}
+/* Keep the original controls and menus directly below the host's return row. */
+body[data-embedded][data-rt-hd]{
+ --top:calc(max(14px,env(safe-area-inset-top)) + 53px);
+ --left:max(21px,env(safe-area-inset-left));--right:max(21px,env(safe-area-inset-right))
+}
+body[data-embedded][data-rt-hd]:not(.clean):before{
+ content:"";position:fixed;z-index:2;inset:0 0 auto;height:clamp(151px,29vh,235px);
+ background:linear-gradient(#120f0ab5,transparent);pointer-events:none
+}
+body[data-embedded][data-rt-hd] #where{background:transparent;border-color:transparent;box-shadow:none}
+body[data-embedded][data-rt-hd] #roomBtn{padding:0 3px;text-shadow:0 1px 7px #0008}
+body[data-embedded][data-rt-hd] #room{font:540 clamp(20px,2.2vw,31px)/1.2 Georgia,"Songti SC",serif}
+body[data-embedded][data-rt-hd] #roomBtn i:first-child{display:none}
+body[data-embedded][data-rt-hd] #tools #hideUI{display:none}
+body[data-embedded][data-rt-hd] #tools{background:#211e1b94}
+body[data-embedded][data-rt-hd] #hrOpen{color:#fff6e3;font-weight:480}
+@media(max-width:810px),(max-height:480px){
+ body[data-embedded][data-rt-hd]{
+  --top:calc(max(10px,env(safe-area-inset-top)) + 48px);
+  --left:max(12px,env(safe-area-inset-left));--right:max(12px,env(safe-area-inset-right))
+ }
+ body[data-embedded][data-rt-hd] #room{font-size:18px}
+}
+@media(max-width:395px){
+ body[data-embedded][data-rt-hd]{--left:max(8px,env(safe-area-inset-left));--right:max(8px,env(safe-area-inset-right))}
+ body[data-embedded][data-rt-hd] #room{font-size:16px}
+}
+@media(max-height:420px){
+ body[data-embedded][data-rt-hd]{--top:calc(max(6px,env(safe-area-inset-top)) + 38px)}
+}
+@media(max-height:515px){
+ body[data-embedded][data-rt-hd]:has(#roomPanel:not([hidden])) :is(#dock,#stick){visibility:hidden}
+}
+
+body[data-embedded] #upgrade,body[data-embedded] #lang{display:none!important}
+body[data-embedded][data-rt-hd] #toast{bottom:42%!important;pointer-events:none}
